@@ -1,0 +1,210 @@
+/* 커스텀 스타일 - TailwindCSS 보완 */
+
+/* 부드러운 스크롤 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* 스크롤바 커스터마이징 */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #3B82F6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #2563EB;
+}
+
+/* 다크모드 스크롤바 */
+.dark ::-webkit-scrollbar-track {
+    background: #1f2937;
+}
+
+/* 페이드인 애니메이션 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* 스크롤 애니메이션을 위한 초기 상태 */
+.scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.scroll-animate.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 프로그레스 바 애니메이션 */
+@keyframes progressBar {
+    from {
+        width: 0;
+    }
+}
+
+.animate-progress {
+    animation: progressBar 1s ease-out forwards;
+}
+
+/* 호버 효과 */
+.hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+}
+
+/* 프로필 이미지 호버 효과 */
+header img {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+header img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+}
+
+/* SNS 버튼 호버 효과 */
+header a[href*="github"]:hover,
+header a[href*="youtube"]:hover,
+header a[href*="instagram"]:hover,
+header a[href*="linkedin"]:hover {
+    transform: scale(1.1);
+}
+
+/* 네비게이션 링크 밑줄 애니메이션 */
+nav ul a {
+    position: relative;
+}
+
+nav ul a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: #3B82F6;
+    transition: width 0.3s ease;
+}
+
+nav ul a:hover::after {
+    width: 100%;
+}
+
+/* 타임라인 애니메이션 */
+.timeline-item {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.timeline-item:nth-child(even) {
+    transform: translateX(50px);
+}
+
+.timeline-item:nth-child(even).visible {
+    transform: translateX(0);
+}
+
+/* 기술 스택 카드 호버 */
+#skills > div > div > div {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#skills > div > div > div:hover {
+    transform: translateY(-5px);
+}
+
+/* 프로젝트 카드 이미지 호버 줌 */
+#projects img {
+    transition: transform 0.5s ease;
+}
+
+#projects .rounded-xl:hover img {
+    transform: scale(1.05);
+}
+
+/* 키워드 태그 호버 */
+#about span {
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    cursor: default;
+}
+
+#about span:hover {
+    transform: scale(1.05);
+}
+
+/* 반응형 조정 */
+@media (max-width: 768px) {
+    /* 모바일 네비게이션 */
+    nav {
+        padding: 0.75rem 1rem;
+    }
+
+    /* 헤더 텍스트 크기 조정 */
+    header h1 {
+        font-size: 2rem;
+    }
+
+    header p {
+        font-size: 1.125rem;
+    }
+
+    /* SNS 버튼 크기 조정 */
+    header .flex.gap-4 a {
+        width: 2.5rem;
+        height: 2.5rem;
+    }
+
+    /* 타임라인 왼쪽 정렬 */
+    .timeline-item,
+    .timeline-item:nth-child(even) {
+        transform: translateX(-30px);
+    }
+}
+
+/* 인쇄 스타일 */
+@media print {
+    nav,
+    #darkModeToggle {
+        display: none;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    section {
+        page-break-inside: avoid;
+    }
+}
